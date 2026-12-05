@@ -327,8 +327,9 @@ ORDER BY 1, ROW_CNT DESC;
 --       Ordinary play ACTUAL near or below its THEO = the jackpots were already inside the
 --         ordinary play, and the late rows count them again.
 --       Jackpot rows loaded at the time for the same guest = they were already there as rows.
---     COIN_IN and COIN_OUT are as the table stores them. On a jackpot row the table's coin
---     out includes the jackpot. The view takes it back out.
+--     COIN_IN and COIN_OUT are as the table stores them. The view takes the jackpot back
+--     out of coin out on jackpot rows, so on those rows the table's coin out is expected
+--     to include it.
 -- ------------------------------------------------------------------------------------------
 WITH TOP3 AS (
     SELECT GUEST_UNIQUE_ID,
