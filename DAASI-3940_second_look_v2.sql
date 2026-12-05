@@ -66,6 +66,12 @@
 --         reached us late.
 --       ROWS_WITH_A_JACKPOT_AMT on the ordinary play lines shows whether ordinary ratings
 --         carry jackpot money of their own.
+--       COIN_IN and COIN_OUT are as the table stores them. They show two things. One is
+--         whether every kind of jackpot row keeps its jackpot in coin out the same way: the
+--         view takes it back out, and a report that works from coin in, coin out and
+--         jackpot depends on that being even. The other is whether ordinary slot play paid
+--         back a larger share of coin in on Aug 10 to 20 than on the other days, which is
+--         what jackpots hidden inside ordinary play would look like.
 --       CHANGED_SINCE_OCT31 counts older rows that were updated after 10/30.
 -- ------------------------------------------------------------------------------------------
 SELECT CASE WHEN BUSINESS_DT BETWEEN '2026-08-10' AND '2026-08-20' THEN '1 Aug 10 to 20'
@@ -84,6 +90,8 @@ SELECT CASE WHEN BUSINESS_DT BETWEEN '2026-08-10' AND '2026-08-20' THEN '1 Aug 1
        SUM(WIN_LOSS_AMT)                                                         AS ACTUAL,
        SUM(JACKPOT_AMT)                                                          AS JACKPOT_AMT,
        COUNT_IF(JACKPOT_AMT <> 0)                                                AS ROWS_WITH_A_JACKPOT_AMT,
+       SUM(SLOT_COIN_IN_AMT)                                                     AS COIN_IN,
+       SUM(SLOT_COIN_OUT_AMT)                                                    AS COIN_OUT,
        COUNT_IF(START_TM = END_TM)                                               AS ZERO_LENGTH_ROWS,
        COUNT_IF(CREATED_DTTM < '2026-10-31' AND UPDATED_DTTM >= '2026-10-31')    AS CHANGED_SINCE_OCT31,
        MIN(TRANSACTION_NBR)                                                      AS NUMBER_FROM,
