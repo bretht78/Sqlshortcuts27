@@ -39,8 +39,8 @@
 --     Rows loaded before 9/10 hold the user part of the key padded with blanks, and records
 --     now arrive with it trimmed. An exact comparison cannot find those rows, so on a day
 --     marked "compares the key exactly" a record for one of them goes in as a new row.
---       ROWS_UPDATED drops on those days, because records that should have updated a row
---       were inserted.
+--       ROWS_UPDATED falls to a fraction of its usual level a couple of days in, because
+--       records that should have updated a row were being inserted.
 -- ------------------------------------------------------------------------------------------
 SELECT START_TIME::DATE                                                              AS RUN_DAY,
        CASE WHEN REGEXP_REPLACE(QUERY_TEXT, '\\s+', ' ')
