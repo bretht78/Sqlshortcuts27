@@ -19,7 +19,7 @@ create or replace view DAAS_TIBCO_DWS_VW.PATRON_PREFERENCE_VW(
     I_UPD_RUN_ID,
     UPDATED_DT,
     CREATED_BY
-) as
+) copy grants as
 SELECT
     DMID AS i_dmid,
     PREFERENCE_ID AS i_preference_id,
@@ -40,6 +40,5 @@ SELECT
     INS_RUN_ID AS i_ins_run_id,
     UPD_RUN_ID AS i_upd_run_id,
     UPDATED_DT,
-    -- DAASI-3938: the account or process that created the row, for example BOT
     CREATED_BY
 FROM DAAS_TIBCO_DWS.PATRON_PREFERENCE;
